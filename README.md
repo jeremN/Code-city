@@ -24,6 +24,7 @@ L'outil tient en deux pièces sans aucune dépendance :
 - [La visionneuse](#la-visionneuse)
 - [Limites connues](#limites-connues)
 - [Feuille de route](#feuille-de-route)
+- [Licence](#licence)
 
 ---
 
@@ -262,3 +263,7 @@ Polices chargées depuis Google Fonts : Instrument Serif, JetBrains Mono, Share 
 ---
 
 L'exemple fourni a été généré sur [fuelTrack](https://github.com/jeremN/fuelTrack), commit `7bbde48`.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Jérémie Nehlil
