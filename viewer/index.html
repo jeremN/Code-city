@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code city</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;600&family=Share+Tech+Mono&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="min-height: 100vh; box-sizing: border-box; padding: 20px; background: #0B0703; color: #F5D9B5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px">
+<div style="max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; border-bottom: 1px solid #5A3410; padding-bottom: 10px">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="background: #FF9A2E; color: #120A03; font-family: 'Share Tech Mono', monospace; font-size: 24px; line-height: 1; padding: 6px 12px">{{nDistPad}}</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-weight: 600; font-size: 14px; letter-spacing: 4px; color: #FF9A2E">CODE CITY <span style="font-family: 'Noto Sans JP', sans-serif">符号都市</span></div>
+<div style="letter-spacing: 2px; color: #B9844F">DÉPÔT {{repoName}} // {{nMod}} MODULES // {{nDist}} ÎLOTS // COMMIT {{commit}}</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px">
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 3px; letter-spacing: 2px; color: #B9844F"><span>BRANCHE {{branch}}</span><span>DEPUIS LE DERNIER COMMIT</span></div>
+<div style="font-family: 'Share Tech Mono', monospace; font-size: 34px; line-height: 1; color: #FF9A2E"><span data-clock>{{clock}}</span></div>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+
+<section style="flex: 999 1 600px; min-width: 0; border: 1px solid #5A3410; position: relative; padding: 18px 18px 10px; display: flex; flex-direction: column; gap: 6px">
+<div aria-hidden="true" style="position: absolute; top: -1px; left: -1px; width: 18px; height: 18px; border-top: 2px solid #FF9A2E; border-left: 2px solid #FF9A2E"></div>
+<div aria-hidden="true" style="position: absolute; top: -1px; right: -1px; width: 18px; height: 18px; border-top: 2px solid #FF9A2E; border-right: 2px solid #FF9A2E"></div>
+<div aria-hidden="true" style="position: absolute; bottom: -1px; left: -1px; width: 18px; height: 18px; border-bottom: 2px solid #FF9A2E; border-left: 2px solid #FF9A2E"></div>
+<div aria-hidden="true" style="position: absolute; bottom: -1px; right: -1px; width: 18px; height: 18px; border-bottom: 2px solid #FF9A2E; border-right: 2px solid #FF9A2E"></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="letter-spacing: 3px; color: #B9844F">ANALYSE // VUE TACTIQUE // CALQUE {{layerName}}</div>
+<h1 style="margin: 0; font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; font-size: 84px; line-height: 0.9; letter-spacing: -1px; color: #F7E6CC; text-shadow: 0 0 22px rgba(255,140,40,0.35)">CODE CITY</h1>
+<div style="font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: 26px; line-height: 1.1; color: #FF7A1A">符号都市・構造解析</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+<span style="background: #FF9A2E; color: #120A03; padding: 3px 8px; letter-spacing: 2px; font-weight: 600">ALERTE NIV. {{alertLevel}} 警戒態勢</span>
+<span style="border: 1px solid #FF9A2E; color: #FF9A2E; padding: 2px 8px; letter-spacing: 2px">QUÊTES {{questCount}} 任務待機</span>
+</div>
+</div>
+<div style="position: relative; overflow: hidden; border: 1px solid #2A1606">
+<div style="position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; flex-direction: column; gap: 4px">
+<button onClick="{{zoomIn}}" aria-label="Zoomer" style="width: 44px; height: 44px; background: #0B0703; border: 1px solid #FF9A2E; color: #FF9A2E; font-family: inherit; font-size: 20px; cursor: pointer">+</button>
+<button onClick="{{zoomOut}}" aria-label="Dézoomer" style="width: 44px; height: 44px; background: #0B0703; border: 1px solid #FF9A2E; color: #FF9A2E; font-family: inherit; font-size: 20px; cursor: pointer">−</button>
+<button onClick="{{zoomReset}}" aria-label="Recentrer la vue" style="width: 44px; height: 44px; background: #0B0703; border: 1px solid #7A4012; color: #FFC37A; font-family: inherit; font-size: 10px; letter-spacing: 1px; cursor: pointer">1:1</button>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 8px; bottom: 8px; z-index: 2; pointer-events: none; background: rgba(11,7,3,0.85); border: 1px solid #5A3410; padding: 3px 8px; letter-spacing: 2px; color: #FFC37A">ZOOM <span ref="{{setZl}}">×1.0</span></div>
+<sc-if value="{{selOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 8px; bottom: 8px; z-index: 3; width: min(300px, calc(100% - 16px)); box-sizing: border-box; background: rgba(11,7,3,0.95); border: 1px solid #FF9A2E; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 10px; letter-spacing: 2px; color: #FF9A2E">CIBLE VERROUILLÉE <span style="font-family: 'Noto Sans JP', sans-serif">目標捕捉</span></span>
+<span style="font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1; color: #F7E6CC; overflow-wrap: anywhere">{{sel.name}}</span>
+<span style="font-size: 10px; letter-spacing: 1px; color: #B9844F">ÎLOT {{sel.dist}} · {{sel.sloc}} SLOC · {{selLevel}}</span>
+</div>
+<button onClick="{{closeSel}}" aria-label="Fermer" style="flex: none; width: 44px; height: 44px; background: transparent; border: 1px solid #7A4012; color: #FFC37A; font-family: inherit; font-size: 18px; cursor: pointer">×</button>
+</div>
+<sc-for list="{{bars3}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 10px">
+<span style="flex: 0 0 92px; color: #B9844F; letter-spacing: 1px">{{r.k}}</span>
+<span style="flex: 1 1 auto; height: 5px; background: #2A1606"><span style="{{r.w}}"></span></span>
+<span style="flex: 0 0 60px; text-align: right; white-space: nowrap">{{r.val}}</span>
+</div>
+</sc-for>
+<p style="margin: 0; font-size: 11px; line-height: 1.5; color: #F7E6CC; text-wrap: pretty">{{quest}}</p>
+<a href="#fiche" style="align-self: flex-start; color: #FF9A2E; letter-spacing: 2px; font-size: 10px; padding: 6px 0">FICHE COMPLÈTE ↓</a>
+</div>
+</sc-if>
+<svg ref="{{setSvg}}" viewBox="{{vb}}" style="width: 100%; height: auto; display: block; touch-action: none; cursor: grab; user-select: none" role="img" aria-label="Ville du code en vue axonométrique sur relief topographique : chaque module est un bloc de tours, chaque fichier de test une annexe, la périphérie basse regroupe config et assets">
+<sc-for list="{{grid}}" as="g" hint-placeholder-count="80">
+<line x1="{{g.x1}}" y1="{{g.y1}}" x2="{{g.x2}}" y2="{{g.y2}}" stroke="rgba(255,140,40,0.09)" stroke-width="0.6"></line>
+</sc-for>
+<sc-for list="{{contours}}" as="c" hint-placeholder-count="14">
+<path d="{{c}}" fill="none" stroke="rgba(255,140,40,0.16)" stroke-width="0.8"></path>
+</sc-for>
+<ellipse cx="450" cy="372" rx="367" ry="184" fill="#0D0804" fill-opacity="0.94" stroke="rgba(255,154,46,0.7)" stroke-width="0.9"></ellipse>
+<ellipse cx="450" cy="372" rx="352" ry="176" fill="none" stroke="rgba(255,154,46,0.3)" stroke-width="0.6" stroke-dasharray="2 4"></ellipse>
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="72">
+<line x1="{{t.x1}}" y1="{{t.y1}}" x2="{{t.x2}}" y2="{{t.y2}}" stroke="#FF9A2E" stroke-width="0.7" opacity="0.75"></line>
+</sc-for>
+<sc-for list="{{tickLabels}}" as="t" hint-placeholder-count="12">
+<text x="{{t.x}}" y="{{t.y}}" text-anchor="middle" fill="#B9844F" font-family="JetBrains Mono, monospace" font-size="10">{{t.v}}</text>
+</sc-for>
+<sc-for list="{{innerGrid}}" as="g" hint-placeholder-count="30">
+<line x1="{{g.x1}}" y1="{{g.y1}}" x2="{{g.x2}}" y2="{{g.y2}}" stroke="rgba(255,140,40,0.16)" stroke-width="0.5"></line>
+</sc-for>
+<g style="filter: drop-shadow(0 0 2px rgba(255,120,30,0.55))">
+<sc-for list="{{shapes}}" as="b" hint-placeholder-count="250">
+<g data-mod="{{b.mod}}" style="cursor: pointer">
+<polygon points="{{b.left}}" fill="{{b.lf}}" stroke="{{b.st}}" stroke-width="{{b.sw}}"></polygon>
+<polygon points="{{b.right}}" fill="{{b.rf}}" stroke="{{b.st}}" stroke-width="{{b.sw}}"></polygon>
+<path d="{{b.floors}}" fill="none" stroke="{{b.st}}" stroke-width="0.35" opacity="0.5"></path>
+<polygon points="{{b.top}}" fill="{{b.tf}}" stroke="{{b.st}}" stroke-width="{{b.sw}}"></polygon>
+</g>
+</sc-for>
+</g>
+<sc-if value="{{showChain}}" hint-placeholder-val="{{ true }}">
+<g>
+<sc-for list="{{chainNodes}}" as="n" hint-placeholder-count="4">
+<g>
+<ellipse cx="{{n.gx}}" cy="{{n.gy}}" rx="16" ry="8" fill="none" stroke="#FFD24A" stroke-width="0.8" opacity="0.8"></ellipse>
+<ellipse cx="{{n.gx}}" cy="{{n.gy}}" rx="7" ry="3.5" fill="none" stroke="#FFD24A" stroke-width="0.6" opacity="0.6"></ellipse>
+<line x1="{{n.gx}}" y1="{{n.gy}}" x2="{{n.rx}}" y2="{{n.ry}}" stroke="#FFD24A" stroke-width="0.5" opacity="0.35"></line>
+</g>
+</sc-for>
+<sc-for list="{{chainArcs}}" as="c" hint-placeholder-count="3">
+<g>
+<path d="{{c.d}}" fill="none" stroke="rgba(255,210,74,0.18)" stroke-width="6" stroke-linecap="round"></path>
+<path d="{{c.d}}" fill="none" stroke="#FFD24A" stroke-width="0.9" opacity="0.9"></path>
+<path d="{{c.d2}}" fill="none" stroke="#FFD24A" stroke-width="0.5" opacity="0.5"></path>
+<path class="flow" d="{{c.d}}" fill="none" stroke="#FFF3C4" stroke-width="1.8" stroke-linecap="round"></path>
+<sc-for list="{{c.chev}}" as="v" hint-placeholder-count="3">
+<polygon points="-5,-3.5 3,0 -5,3.5 -3,0" transform="{{v}}" fill="#FFD24A"></polygon>
+</sc-for>
+<circle r="2.8" fill="#FFF8DC"><animateMotion dur="{{c.dur}}" repeatCount="indefinite" path="{{c.d}}"></animateMotion></circle>
+</g>
+</sc-for>
+<sc-for list="{{chainNodes}}" as="n" hint-placeholder-count="4">
+<g>
+<rect x="{{n.bx}}" y="{{n.by}}" width="7" height="7" fill="#0B0703" stroke="#FFD24A" stroke-width="1" transform="{{n.rot}}"></rect>
+<text x="{{n.tx}}" y="{{n.ty}}" fill="#FFD24A" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1">{{n.idx}}</text>
+</g>
+</sc-for>
+<text x="{{chainLabel.x}}" y="{{chainLabel.y}}" text-anchor="middle" fill="#FFD24A" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">TRAJECTOIRE CRITIQUE 臨界経路</text>
+</g>
+</sc-if>
+<sc-for list="{{callouts}}" as="o" hint-placeholder-count="4">
+<g>
+<polyline points="{{o.line}}" fill="none" stroke="#FF9A2E" stroke-width="0.8"></polyline>
+<rect x="{{o.dx}}" y="{{o.dy}}" width="5" height="5" fill="#FF9A2E"></rect>
+<rect x="{{o.bx}}" y="{{o.by}}" width="{{o.bw}}" height="34" fill="#0B0703" fill-opacity="0.88" stroke="#7A4012" stroke-width="0.6"></rect>
+<text x="{{o.tx}}" y="{{o.ty1}}" fill="#FFC37A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" letter-spacing="2">{{o.t1}}</text>
+<text x="{{o.tx}}" y="{{o.ty2}}" fill="#B9844F" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1">{{o.t2}}</text>
+</g>
+</sc-for>
+<g class="blink">
+<sc-for list="{{beams}}" as="m" hint-placeholder-count="3">
+<g>
+<line x1="{{m.x}}" y1="{{m.y1}}" x2="{{m.x}}" y2="{{m.y2}}" stroke="#FF3B26" stroke-width="1"></line>
+<polygon points="{{m.dia}}" fill="none" stroke="#FF3B26" stroke-width="1.2"></polygon>
+<text x="{{m.lx}}" y="{{m.ly}}" fill="#FF5A40" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">{{m.code}}</text>
+</g>
+</sc-for>
+</g>
+<g>
+<ellipse cx="{{selMark.gx}}" cy="{{selMark.gy}}" rx="26" ry="13" fill="none" stroke="#FFF1DC" stroke-width="1"></ellipse>
+<ellipse class="blink" cx="{{selMark.gx}}" cy="{{selMark.gy}}" rx="36" ry="18" fill="none" stroke="#FFF1DC" stroke-width="0.6" opacity="0.6"></ellipse>
+<polygon points="{{selMark.tri}}" fill="#FFF1DC"></polygon>
+</g>
+<line x1="290" y1="596" x2="610" y2="596" stroke="#B86A1E" stroke-width="0.7"></line>
+<sc-for list="{{ruler}}" as="t" hint-placeholder-count="33">
+<line x1="{{t.x}}" y1="596" x2="{{t.x}}" y2="{{t.y2}}" stroke="#B86A1E" stroke-width="0.7"></line>
+</sc-for>
+<sc-for list="{{rulerLabels}}" as="t" hint-placeholder-count="9">
+<text x="{{t.x}}" y="608" text-anchor="middle" fill="#B9844F" font-family="JetBrains Mono, monospace" font-size="9">{{t.v}}</text>
+</sc-for>
+<polygon points="450,613 456,621 444,621" fill="#FF9A2E"></polygon>
+<text x="450" y="634" text-anchor="middle" fill="#FFC37A" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">CAP 197.4°</text>
+</svg>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; color: #B9844F; letter-spacing: 1px; line-height: 1.6">
+<span>SLOC {{sloc}} · {{cov}} · HOTSPOTS {{hot}} · ANNEXES = TESTS · PÉRIPHÉRIE = CONFIG/ASSETS · ARCS JAUNES = TRAJECTOIRE CRITIQUE</span>
+<span><span style="font-family: 'Noto Sans JP', sans-serif">上空解析カメラ</span> · GLISSER POUR BOUGER · PINCER / MOLETTE POUR ZOOMER</span>
+</div>
+</section>
+
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px">
+<div style="border: 1px solid #5A3410; background: #110A04">
+<div style="display: inline-block; background: #FF9A2E; color: #120A03; padding: 3px 22px 3px 10px; letter-spacing: 2px; font-weight: 600; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%)">ÎLOTS <span style="font-family: 'Noto Sans JP', sans-serif">区画状態</span></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{districts}}" as="d" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex: 0 0 56px; letter-spacing: 1px; color: #FFC37A">{{d.name}}</span>
+<span style="flex: 0 0 34px; font-family: 'Noto Sans JP', sans-serif; color: #B9844F">{{d.jp}}</span>
+<span style="flex: 1 1 auto; display: flex; gap: 2px; min-width: 0">
+<sc-for list="{{d.segs}}" as="sg" hint-placeholder-count="20"><span style="{{sg}}"></span></sc-for>
+</span>
+<span style="flex: 0 0 auto; color: #FFC37A">{{d.pct}}</span>
+</div>
+</sc-for>
+<div style="border-top: 1px dashed #5A3410; padding-top: 8px; display: flex; align-items: flex-end; justify-content: space-between">
+<span style="display: flex; flex-direction: column; gap: 2px; color: #B9844F; letter-spacing: 1px"><span>MODULES SAINS</span><span style="font-family: 'Noto Sans JP', sans-serif">健全区画</span></span>
+<span style="font-family: 'Share Tech Mono', monospace; font-size: 40px; line-height: 1; color: #FF9A2E">{{healthy}}<span style="font-size: 16px; color: #B9844F">/{{nMod}}</span></span>
+</div>
+</div>
+</div>
+
+<div style="border: 1px solid #5A3410; background: #110A04">
+<div style="display: inline-block; background: #FF9A2E; color: #120A03; padding: 3px 22px 3px 10px; letter-spacing: 2px; font-weight: 600; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%)">COUVERTURE <span style="font-family: 'Noto Sans JP', sans-serif">被覆分布</span></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; color: #B9844F; letter-spacing: 1px"><span>CODE ▲</span><span>{{covLabel}}</span></div>
+<div style="height: 44px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid #FF9A2E">
+<sc-for list="{{histTop}}" as="h" hint-placeholder-count="54"><span style="{{h}}"></span></sc-for>
+</div>
+<div style="height: 44px; display: flex; align-items: flex-start; gap: 2px">
+<sc-for list="{{histBot}}" as="h" hint-placeholder-count="54"><span style="{{h}}"></span></sc-for>
+</div>
+<div style="color: #B9844F; letter-spacing: 1px">TESTS ▼</div>
+</div>
+</div>
+
+<div style="border: 1px solid #5A3410; background: #110A04">
+<div style="display: inline-block; background: #FF9A2E; color: #120A03; padding: 3px 22px 3px 10px; letter-spacing: 2px; font-weight: 600; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%)">PORTEURS <span style="font-family: 'Noto Sans JP', sans-serif">依存解析</span></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; color: #B9844F; letter-spacing: 1px"><span>MODULES LES PLUS IMPORTÉS</span><span style="color: #FF5A40">ROUGE = SANS TEST</span></div>
+<sc-for list="{{deps}}" as="d" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex: 0 0 128px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #F5D9B5">{{d.name}}</span>
+<span style="flex: 1 1 auto; height: 6px; background: #2A1606"><span style="{{d.w}}"></span></span>
+<span style="flex: 0 0 28px; text-align: right; color: #FFC37A">{{d.n}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</aside>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<div style="flex: 1 1 300px; border: 1px solid #5A3410; background: #110A04">
+<div style="display: inline-block; background: #FF9A2E; color: #120A03; padding: 3px 22px 3px 10px; letter-spacing: 2px; font-weight: 600; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%)">CALQUES <span style="font-family: 'Noto Sans JP', sans-serif">表示層</span></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{layers}}" as="l" hint-placeholder-count="4">
+<button onClick="{{l.pick}}" style="{{l.style}}"><span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="letter-spacing: 2px; font-weight: 600">{{l.label}}</span><span style="font-size: 10px; opacity: 0.8">{{l.count}} CRITIQUES</span></span><span style="font-family: 'Noto Sans JP', sans-serif; font-size: 16px">{{l.jp}}</span></button>
+</sc-for>
+</div>
+<sc-for list="{{legend}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px"><span style="{{g.sw}}"></span><span>{{g.t}}</span></div>
+</sc-for>
+</div>
+</div>
+
+<div style="flex: 1 1 300px; border: 1px solid #6A2414; background: #120705">
+<div style="display: inline-block; background: #FF3B26; color: #1A0503; padding: 3px 22px 3px 10px; letter-spacing: 2px; font-weight: 600; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%)">ALERTES <span style="font-family: 'Noto Sans JP', sans-serif">警告</span> · {{alertCount}}</div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{alerts}}" as="a" hint-placeholder-count="6">
+<button onClick="{{a.pick}}" style="{{a.style}}"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{a.name}}</span><span style="font-size: 10px; color: #C98A6E">{{a.dist}} · {{a.metric}}</span></span><span style="{{a.tag}}">{{a.level}}</span></button>
+</sc-for>
+</div>
+</div>
+
+<div id="fiche" style="flex: 1 1 300px; border: 1px solid #5A3410; background: #110A04">
+<div style="display: inline-block; background: #FF9A2E; color: #120A03; padding: 3px 22px 3px 10px; letter-spacing: 2px; font-weight: 600; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%)">FICHE MODULE <span style="font-family: 'Noto Sans JP', sans-serif">個体解析</span></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1; color: #F7E6CC; overflow-wrap: anywhere">{{sel.name}}</span>
+<span style="color: #B9844F; letter-spacing: 1px">ÎLOT {{sel.dist}} · {{sel.sloc}} SLOC · {{sel.owners}} OWNER(S)</span>
+</div>
+<sc-for list="{{bars}}" as="r" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex: 0 0 104px; color: #B9844F; letter-spacing: 1px">{{r.k}}</span>
+<span style="flex: 1 1 auto; height: 6px; background: #2A1606"><span style="{{r.w}}"></span></span>
+<span style="flex: 0 0 64px; text-align: right; white-space: nowrap">{{r.val}}</span>
+</div>
+</sc-for>
+<div style="border: 1px solid #FF9A2E; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; letter-spacing: 2px; color: #FF9A2E"><span>QUÊTE PROPOSÉE <span style="font-family: 'Noto Sans JP', sans-serif">任務</span></span><span>+{{xp}} QV</span></div>
+<p style="margin: 0; line-height: 1.6; font-size: 12px; color: #F7E6CC; text-wrap: pretty">{{quest}}</p>
+</div>
+</div>
+</div>
+</div>
+
+<div style="border-top: 1px solid #5A3410; border-bottom: 1px solid #5A3410; display: flex; align-items: center; overflow: hidden">
+<span style="flex: none; background: #FF9A2E; color: #120A03; padding: 4px 10px; letter-spacing: 2px; font-weight: 600">FLUX <span style="font-family: 'Noto Sans JP', sans-serif">速報</span></span>
+<div style="flex: 1 1 auto; overflow: hidden; min-width: 0">
+<div class="tick" style="display: flex; width: max-content; gap: 48px; padding-left: 16px; white-space: nowrap; letter-spacing: 2px; color: #FFC37A">
+<span>{{ticker}}</span><span aria-hidden="true">{{ticker}}</span>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</template>
+<script src="./app.js"></script>
+</body>
+</html>

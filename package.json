@@ -1,0 +1,20 @@
+{
+  "name": "code-city",
+  "version": "0.1.0",
+  "description": "Visualiser l'état d'une codebase comme une ville : tours, annexes de tests, trajectoires critiques.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "bin": {
+    "code-city": "bin/code-city.mjs",
+    "code-city-serve": "bin/serve.mjs"
+  },
+  "scripts": {
+    "collect": "node bin/code-city.mjs",
+    "serve": "node bin/serve.mjs",
+    "demo": "node bin/serve.mjs examples/fueltrack.city.json"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

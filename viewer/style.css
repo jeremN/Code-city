@@ -1,0 +1,14 @@
+body{margin:0;background:#0B0703}
+a{color:#FF9A2E}a:hover{color:#FFC37A}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.blink{animation:blink 1.2s steps(2) infinite}
+.tick{animation:tick 70s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-60}}
+.flow{stroke-dasharray:22 38;animation:flow 1.1s linear infinite}
+@media (prefers-reduced-motion: reduce){.blink,.tick,.flow{animation:none}}
+button:focus-visible{outline:2px solid #FFC37A;outline-offset:2px}
+body{font-family:"JetBrains Mono",ui-monospace,monospace}
+.picker{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#F5D9B5;font-size:13px;letter-spacing:2px;text-align:center;padding:24px;box-sizing:border-box}
+.picker label{border:1px solid #FF9A2E;color:#FF9A2E;padding:14px 22px;cursor:pointer}
+.picker.drag{background:#1A0E05}
