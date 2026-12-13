@@ -240,9 +240,10 @@ class Component {
       const tc = P(i + .475, j + .475, h);
       if (on) { const g = P(i + .85, j + .85, 0); selMark = { gx: f1(g[0]), gy: f1(g[1]), rx: f1(tc[0]), ry: f1(tc[1] - 8), ty: f1(tc[1] - 30), tri: f1(tc[0] - 6) + ',' + f1(tc[1] - 34) + ' ' + f1(tc[0] + 6) + ',' + f1(tc[1] - 34) + ' ' + f1(tc[0]) + ',' + f1(tc[1] - 24) }; }
       if (!tops[b.did] || h > tops[b.did].h) tops[b.did] = { h, x: tc[0], y: tc[1] };
-      if (v === 2) beams.push({ x: f1(tc[0]), y1: f1(tc[1] - 4), y2: f1(tc[1] - 40), dia: f1(tc[0]) + ',' + f1(tc[1] - 46) + ' ' + f1(tc[0] + 5) + ',' + f1(tc[1] - 40) + ' ' + f1(tc[0]) + ',' + f1(tc[1] - 34) + ' ' + f1(tc[0] - 5) + ',' + f1(tc[1] - 40), lx: f1(tc[0] + 9), ly: f1(tc[1] - 43), code: b.name.replace(/\.[^.]+$/, '').toUpperCase() });
+      if (v === 2) beams.push({ sv: L === 'risque' ? b.risk : L === 'tests' ? b.gap + b.complexity * .1 : L === 'doc' ? 1 - b.doc : b.churn, x: f1(tc[0]), y1: f1(tc[1] - 4), y2: f1(tc[1] - 40), dia: f1(tc[0]) + ',' + f1(tc[1] - 46) + ' ' + f1(tc[0] + 5) + ',' + f1(tc[1] - 40) + ' ' + f1(tc[0]) + ',' + f1(tc[1] - 34) + ' ' + f1(tc[0] - 5) + ',' + f1(tc[1] - 40), lx: f1(tc[0] + 9), ly: f1(tc[1] - 43), code: b.name.replace(/\.[^.]+$/, '').toUpperCase() });
     });
     per.forEach(p => shapes.push(box(p.i, p.j, p.w, p.w, p.h, PER, '#7A4012', 0.5, null, false)));
+    beams.sort((a, b) => b.sv - a.sv); beams.length = Math.min(beams.length, 6);
     shapes.sort((a, b) => a.dep - b.dep);
     const roofOf = b => { const h = hOf(b.sloc); return { r: P(b.i + .475, b.j + .475, h), g: P(b.i + .475, b.j + .475, 0) }; };
     const CN = chain.map(roofOf);
